@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Dharma – Mindfulness Practices</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Cinzel:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --saffron: #e8832a;
+        --deep-saffron: #c4621a;
+        --gold: #d4a843;
+        --cream: #faf3e8;
+        --warm-white: #fdf8f0;
+        --ink: #1a1208;
+        --muted: #7a6a55;
+        --light-muted: #b8a898;
+        --lotus-pink: #d4778a;
+        --teal: #3a7a7a;
+        --bg-dark: #0f0a04;
+        --card-bg: rgba(255, 248, 235, 0.06);
+        --border: rgba(212, 168, 67, 0.25);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg-dark);
+        color: var(--cream);
+        font-family: 'Cormorant Garamond', serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Mandala background */
+      .mandala-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 80% at 50% -20%,
+            rgba(232, 131, 42, 0.12) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 60% at 80% 110%,
+            rgba(212, 168, 67, 0.08) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse 40% 40% at 10% 80%,
+            rgba(212, 119, 138, 0.06) 0%,
+            transparent 50%
+          );
+      }
+
+      .mandala-svg {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 900px;
+        height: 900px;
+        opacity: 0.04;
+        animation: slowSpin 120s linear infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      @keyframes slowSpin {
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      /* HEADER */
+      header {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 60px 20px 40px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .om-symbol {
+        font-size: 2.2rem;
+        color: var(--gold);
+        display: block;
+        margin-bottom: 12px;
+        animation: pulse 4s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.8;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.08);
+        }
+      }
+
+      header h1 {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(1.6rem, 4vw, 2.8rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--gold);
+        text-shadow: 0 0 40px rgba(212, 168, 67, 0.3);
+      }
+
+      header h1 span {
+        color: var(--saffron);
+      }
+
+      header p {
+        margin-top: 12px;
+        font-size: 1.15rem;
+        font-style: italic;
+        color: var(--light-muted);
+        letter-spacing: 0.02em;
+      }
+
+      .shravan-badge {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 5px 18px;
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        color: var(--light-muted);
+        text-transform: uppercase;
+      }
+
+      /* NAV TABS */
+      .tabs-wrapper {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 28px 20px 0;
+      }
+
+      .tab-btn {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--light-muted);
+        font-family: 'DM Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 9px 22px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+      }
+
+      .tab-btn:hover,
+      .tab-btn.active {
+        background: rgba(212, 168, 67, 0.12);
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      /* MAIN CONTENT */
+      .content {
+        position: relative;
+        z-index: 10;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+      }
+
+      .section {
+        display: none;
+      }
+      .section.active {
+        display: block;
+        animation: fadeUp 0.5s ease forwards;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* SECTION TITLE */
+      .section-title {
+        font-family: 'Cinzel', serif;
+        font-size: 1.3rem;
+        color: var(--saffron);
+        letter-spacing: 0.1em;
+        margin-bottom: 8px;
+      }
+
+      .section-sub {
+        font-style: italic;
+        color: var(--light-muted);
+        font-size: 1.05rem;
+        margin-bottom: 32px;
+        line-height: 1.6;
+      }
+
+      /* PRACTICE CARDS GRID */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .practice-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .practice-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(232, 131, 42, 0.05) 0%,
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+
+      .practice-card:hover {
+        border-color: var(--saffron);
+        transform: translateY(-3px);
+      }
+      .practice-card:hover::before {
+        opacity: 1;
+      }
+
+      .card-icon {
+        font-size: 2.2rem;
+        margin-bottom: 12px;
+      }
+      .card-title {
+        font-family: 'Cinzel', serif;
+        font-size: 1rem;
+        color: var(--gold);
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .card-desc {
+        font-size: 0.98rem;
+        color: var(--light-muted);
+        line-height: 1.65;
+      }
+      .card-duration {
+        display: inline-block;
+        margin-top: 14px;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        color: var(--saffron);
+        text-transform: uppercase;
+      }
+
+      /* EXPANDED PRACTICE MODAL */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 7, 2, 0.85);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        backdrop-filter: blur(8px);
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+
+      .modal {
+        background: #1a1005;
+        border: 1px solid rgba(212, 168, 67, 0.35);
+        border-radius: 20px;
+        max-width: 600px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 40px;
+        position: relative;
+        animation: fadeUp 0.4s ease forwards;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 18px;
+        right: 20px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .modal-close:hover {
+        color: var(--gold);
+      }
+
+      .modal-icon {
+        font-size: 3rem;
+        margin-bottom: 14px;
+      }
+      .modal-title {
+        font-family: 'Cinzel', serif;
+        font-size: 1.5rem;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+      .modal-sanskrit {
+        font-style: italic;
+        color: var(--saffron);
+        font-size: 1rem;
+        margin-bottom: 16px;
+      }
+      .modal-body {
+        color: var(--light-muted);
+        font-size: 1.02rem;
+        line-height: 1.75;
+        margin-bottom: 20px;
+      }
+
+      .steps-title {
+        font-family: 'Cinzel', serif;
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        color: var(--saffron);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .step {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 14px;
+        align-items: flex-start;
+      }
+      .step-num {
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--gold);
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .step-text {
+        color: var(--cream);
+        font-size: 0.98rem;
+        line-height: 1.65;
+      }
+
+      .dharma-tag {
+        display: inline-block;
+        padding: 4px 14px;
+        background: rgba(232, 131, 42, 0.1);
+        border: 1px solid rgba(232, 131, 42, 0.3);
+        border-radius: 20px;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        color: var(--saffron);
+        text-transform: uppercase;
+        margin-top: 20px;
+      }
+
+      /* BREATHING TIMER */
+      .breath-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        padding: 20px 0;
+      }
+
+      .breath-circle-wrap {
+        position: relative;
+        width: 220px;
+        height: 220px;
+      }
+
+      .breath-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+      }
+
+      .breath-glow {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(232, 131, 42, 0.15) 0%,
+          transparent 70%
+        );
+        animation: breathe 4s ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(0.7);
+          opacity: 0.4;
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 1;
+        }
+      }
+
+      .breath-circle {
+        position: absolute;
+        inset: 20px;
+        border-radius: 50%;
+        background: conic-gradient(var(--saffron) 0deg, transparent 0deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.1s;
+      }
+
+      .breath-inner {
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        background: var(--bg-dark);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+
+      .breath-phase {
+        font-family: 'Cinzel', serif;
+        font-size: 1rem;
+        color: var(--gold);
+        letter-spacing: 0.08em;
+      }
+
+      .breath-count {
+        font-family: 'DM Mono', monospace;
+        font-size: 2rem;
+        color: var(--cream);
+      }
+
+      .breath-controls {
+        display: flex;
+        gap: 14px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--saffron),
+          var(--deep-saffron)
+        );
+        color: var(--cream);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(232, 131, 42, 0.3);
+      }
+
+      .btn-secondary {
+        background: none;
+        color: var(--light-muted);
+        border: 1px solid var(--border);
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      /* CYCLE SELECTOR */
+      .cycle-info {
+        font-family: 'DM Mono', monospace;
+        font-size: 0.78rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-align: center;
+      }
+
+      /* NAKSHATRA SECTION */
+      .nakshatra-banner {
+        background: linear-gradient(
+          135deg,
+          rgba(212, 168, 67, 0.08),
+          rgba(232, 131, 42, 0.05)
+        );
+        border: 1px solid rgba(212, 168, 67, 0.2);
+        border-radius: 16px;
+        padding: 28px 32px;
+        margin-bottom: 32px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .nakshatra-banner .star {
+        font-size: 3rem;
+      }
+
+      .nakshatra-title {
+        font-family: 'Cinzel', serif;
+        font-size: 1.2rem;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+
+      .nakshatra-desc {
+        color: var(--light-muted);
+        font-size: 0.98rem;
+        line-height: 1.6;
+      }
+
+      /* CHECKLIST */
+      .checklist-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 18px 0;
+        border-bottom: 1px solid rgba(212, 168, 67, 0.1);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .checklist-row:hover {
+        padding-left: 6px;
+      }
+      .checklist-row:last-child {
+        border-bottom: none;
+      }
+
+      .check-box {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        border: 1.5px solid var(--gold);
+        border-radius: 5px;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        color: transparent;
+        font-size: 0.85rem;
+      }
+
+      .checklist-row.checked .check-box {
+        background: var(--saffron);
+        border-color: var(--saffron);
+        color: white;
+      }
+
+      .checklist-row.checked .check-label {
+        text-decoration: line-through;
+        opacity: 0.5;
+      }
+
+      .check-label {
+        font-size: 1.05rem;
+        color: var(--cream);
+        line-height: 1.5;
+      }
+      .check-meta {
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-top: 3px;
+        font-style: italic;
+      }
+
+      /* JOURNAL */
+      .journal-prompt {
+        background: rgba(255, 248, 235, 0.04);
+        border-left: 3px solid var(--saffron);
+        padding: 18px 22px;
+        margin-bottom: 24px;
+        border-radius: 0 12px 12px 0;
+      }
+
+      .journal-prompt p {
+        font-style: italic;
+        color: var(--cream);
+        font-size: 1.1rem;
+        line-height: 1.7;
+      }
+
+      textarea.journal-area {
+        width: 100%;
+        min-height: 180px;
+        background: rgba(255, 248, 235, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        color: var(--cream);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.08rem;
+        line-height: 1.7;
+        resize: vertical;
+        outline: none;
+        transition: border-color 0.3s;
+        margin-bottom: 12px;
+      }
+
+      textarea.journal-area:focus {
+        border-color: var(--saffron);
+      }
+      textarea.journal-area::placeholder {
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .prompt-cycle-btn {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--light-muted);
+        font-family: 'DM Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 8px 18px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .prompt-cycle-btn:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      /* PROGRESS BAR */
+      .progress-wrap {
+        margin-top: 32px;
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .progress-bar-bg {
+        height: 4px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 2px;
+      }
+      .progress-bar-fill {
+        height: 100%;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--saffron), var(--gold));
+        transition: width 0.5s ease;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 600px) {
+        .nakshatra-banner {
+          flex-direction: column;
+          text-align: center;
+        }
+        .modal {
+          padding: 28px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Mandala Background -->
+    <div class="mandala-bg"></div>
+    <svg
+      class="mandala-svg"
+      viewBox="0 0 400 400"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        cx="200"
+        cy="200"
+        r="190"
+        fill="none"
+        stroke="#D4A843"
+        stroke-width="0.5"
+      />
+      <circle
+        cx="200"
+        cy="200"
+        r="150"
+        fill="none"
+        stroke="#D4A843"
+        stroke-width="0.5"
+      />
+      <circle
+        cx="200"
+        cy="200"
+        r="110"
+        fill="none"
+        stroke="#D4A843"
+        stroke-width="0.5"
+      />
+      <circle
+        cx="200"
+        cy="200"
+        r="70"
+        fill="none"
+        stroke="#D4A843"
+        stroke-width="0.5"
+      />
+      <circle
+        cx="200"
+        cy="200"
+        r="30"
+        fill="none"
+        stroke="#D4A843"
+        stroke-width="0.5"
+      />
+      <g stroke="#D4A843" stroke-width="0.4" fill="none">
+        <line x1="200" y1="10" x2="200" y2="390" />
+        <line x1="10" y1="200" x2="390" y2="200" />
+        <line x1="55" y1="55" x2="345" y2="345" />
+        <line x1="345" y1="55" x2="55" y2="345" />
+        <line x1="10" y1="130" x2="390" y2="130" />
+        <line x1="10" y1="270" x2="390" y2="270" />
+        <line x1="130" y1="10" x2="130" y2="390" />
+        <line x1="270" y1="10" x2="270" y2="390" />
+      </g>
+      <g fill="#D4A843">
+        <polygon points="200,10 207,30 200,25 193,30" />
+        <polygon points="200,390 207,370 200,375 193,370" />
+        <polygon points="10,200 30,207 25,200 30,193" />
+        <polygon points="390,200 370,207 375,200 370,193" />
+      </g>
+      <circle cx="200" cy="200" r="8" fill="#D4A843" opacity="0.5" />
+      <circle cx="200" cy="60" r="5" fill="#E8832A" opacity="0.7" />
+      <circle cx="200" cy="340" r="5" fill="#E8832A" opacity="0.7" />
+      <circle cx="60" cy="200" r="5" fill="#E8832A" opacity="0.7" />
+      <circle cx="340" cy="200" r="5" fill="#E8832A" opacity="0.7" />
+    </svg>
+
+    <header>
+      <span class="om-symbol">ॐ</span>
+      <h1>Digital <span>Dharma</span> Mindfulness</h1>
+      <p>Sacred practices for the conscious Digital Warrior</p>
+      <span class="shravan-badge">Shravan Nakshatra · Guided Inner Path</span>
+    </header>
+
+    <nav class="tabs-wrapper">
+      <button class="tab-btn active" onclick="showTab('practices', this)">
+        Practices
+      </button>
+      <button class="tab-btn" onclick="showTab('breathwork', this)">
+        Breathwork
+      </button>
+      <button class="tab-btn" onclick="showTab('daily', this)">
+        Daily Ritual
+      </button>
+      <button class="tab-btn" onclick="showTab('journal', this)">
+        Reflection
+      </button>
+    </nav>
+
+    <main class="content">
+      <!-- PRACTICES -->
+      <section id="practices" class="section active">
+        <div class="section-title">Core Mindfulness Practices</div>
+        <p class="section-sub">
+          Eight pillars aligned with the Digital Dharma™ 2.0 framework — each
+          practice a step on the path of the conscious warrior.
+        </p>
+
+        <div class="cards-grid" id="cards-grid">
+          <!-- Cards injected by JS -->
+        </div>
+      </section>
+
+      <!-- BREATHWORK TIMER -->
+      <section id="breathwork" class="section">
+        <div class="section-title">Pranayama Timer</div>
+        <p class="section-sub">
+          Regulate your prana — the vital force behind every digital and dharmic
+          action. Choose your pattern and breathe consciously.
+        </p>
+
+        <div class="breath-container">
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+              justify-content: center;
+            "
+          >
+            <button
+              class="btn-secondary"
+              onclick="setBreath(4, 0, 4, 0, 'Box Breath')"
+              id="btn-box"
+            >
+              Box Breath
+            </button>
+            <button
+              class="btn-secondary"
+              onclick="setBreath(4, 7, 8, 0, '4-7-8')"
+              id="btn-478"
+            >
+              4-7-8
+            </button>
+            <button
+              class="btn-secondary"
+              onclick="setBreath(4, 0, 6, 0, 'Calm')"
+              id="btn-calm"
+            >
+              Calming
+            </button>
+            <button
+              class="btn-secondary"
+              onclick="setBreath(6, 2, 6, 2, 'Sama Vritti')"
+              id="btn-sama"
+            >
+              Sama Vritti
+            </button>
+          </div>
+
+          <div class="breath-circle-wrap">
+            <div class="breath-ring"></div>
+            <div class="breath-glow" id="breathGlow"></div>
+            <div class="breath-circle" id="breathCircle">
+              <div class="breath-inner">
+                <div class="breath-phase" id="breathPhase">Ready</div>
+                <div class="breath-count" id="breathCount">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cycle-info" id="cycleInfo">
+            Select a pattern and begin
+          </div>
+
+          <div class="breath-controls">
+            <button
+              class="btn-primary"
+              onclick="toggleBreath()"
+              id="breathToggle"
+            >
+              Begin
+            </button>
+            <button class="btn-secondary" onclick="resetBreath()">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DAILY RITUAL CHECKLIST -->
+      <section id="daily" class="section">
+        <div class="section-title">Dharmic Daily Ritual</div>
+        <p class="section-sub">
+          A 7-practice morning sequence for the Digital Warrior — grounding the
+          spirit before engaging the digital world.
+        </p>
+
+        <div class="nakshatra-banner">
+          <div class="star">🌙</div>
+          <div>
+            <div class="nakshatra-title">Shravan Nakshatra Wisdom</div>
+            <div class="nakshatra-desc">
+              Shravan — the star of listening — gifts you with the power to
+              receive higher knowledge. Begin each day by tuning in before
+              tuning out to the world.
+            </div>
+          </div>
+        </div>
+
+        <div id="checklist-container">
+          <!-- Injected by JS -->
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Morning Ritual Progress</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div
+              class="progress-bar-fill"
+              id="progress-fill"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFLECTION JOURNAL -->
+      <section id="journal" class="section">
+        <div class="section-title">Conscious Reflection</div>
+        <p class="section-sub">
+          The bridge between practice and purpose. Let these prompts guide your
+          inner inquiry aligned with your Digital Dharma journey.
+        </p>
+
+        <div class="journal-prompt" id="journal-prompt-box">
+          <p id="journal-prompt-text">Loading prompt…</p>
+        </div>
+
+        <textarea
+          class="journal-area"
+          id="journal-textarea"
+          placeholder="Write freely, without judgment. This space is sacred…"
+        ></textarea>
+
+        <div
+          style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center"
+        >
+          <button class="prompt-cycle-btn" onclick="nextPrompt()">
+            ✦ Next Prompt
+          </button>
+          <button class="prompt-cycle-btn" onclick="clearJournal()">
+            Clear
+          </button>
+          <span
+            id="journal-save-msg"
+            style="
+              font-family: 'DM Mono', monospace;
+              font-size: 0.7rem;
+              color: var(--saffron);
+              opacity: 0;
+              transition: opacity 0.4s;
+            "
+            >Saved ✓</span
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- PRACTICE MODAL -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" id="modal-body">
+        <button class="modal-close" onclick="closeModalBtn()">✕</button>
+        <div class="modal-icon" id="m-icon"></div>
+        <div class="modal-title" id="m-title"></div>
+        <div class="modal-sanskrit" id="m-sanskrit"></div>
+        <div class="modal-body" id="m-body"></div>
+        <div class="steps-title">How to Practice</div>
+        <div id="m-steps"></div>
+        <div class="dharma-tag" id="m-tag"></div>
+      </div>
+    </div>
+
+    <script>
+      const practices = [
+        {
+          icon: '🧘',
+          title: 'Dhyana',
+          sanskrit: 'ध्यान – Silent Awareness',
+          desc: 'The foundational practice of witnessing. Sitting with what is, without modification.',
+          duration: '10–20 min',
+          body: "Dhyana is the 7th limb of Patanjali's Ashtanga Yoga — an unbroken flow of concentration toward a single point. For the Digital Warrior, it is the daily reset that clears cache and realigns with purpose.",
+          steps: [
+            'Find a seated position with spine erect. Set a timer.',
+            'Close eyes. Take 3 deep breaths, releasing tension with each exhale.',
+            "Choose an anchor: the breath, a mantra (like 'So-Hum'), or a visualized flame.",
+            'Each time the mind wanders, gently, without judgment, return to the anchor.',
+            'After the session, sit in silence for 1–2 minutes before returning to activity.',
+          ],
+          tag: 'D – Discover Your Core (Digital Dharma Step 1)',
+        },
+        {
+          icon: '🌬️',
+          title: 'Pranayama',
+          sanskrit: 'प्राणायाम – Breath Mastery',
+          desc: 'Conscious regulation of the vital force. The bridge between body, mind and higher awareness.',
+          duration: '5–15 min',
+          body: 'Prana is the life-force that animates every thought and action. By mastering the breath, the Digital Warrior gains mastery over the inner environment — the prerequisite for peak creative and cognitive performance.',
+          steps: [
+            'Sit comfortably. Rest hands on knees in Chin Mudra (index finger touching thumb).',
+            'Start with Nadi Shodhana: inhale left 4 counts, hold 4, exhale right 4, hold 4.',
+            'Alternate for 7–10 cycles.',
+            'Transition to natural breathing and observe the stillness.',
+            'Close with a sankalpa (intention) for the day.',
+          ],
+          tag: 'I – Ignite Inner Power (Digital Dharma Step 3)',
+        },
+        {
+          icon: '🪷',
+          title: 'Trataka',
+          sanskrit: 'त्राटक – Single-Pointed Gazing',
+          desc: 'The practice of candle-gazing that builds lazer-focus, intuition and mental stamina.',
+          duration: '5–10 min',
+          body: 'Trataka is one of the Shatkarmas (six yogic purifications). For the Digital Warrior overwhelmed by screen stimulation, it is a sacred counterpoint — training the mind to hold one point of focus with complete surrender.',
+          steps: [
+            'Place a candle at eye level, 1–2 feet away in a darkened room.',
+            'Gaze softly at the flame without blinking for as long as comfortable.',
+            'When the eyes water, close them and visualize the flame at the Ajna chakra (between eyebrows).',
+            'Hold the inner flame for 1–2 minutes, then reopen eyes and repeat.',
+            'End with palming: rub hands together and cup warm palms over closed eyes.',
+          ],
+          tag: 'G – Ground in Higher Vision (Digital Dharma Step 5)',
+        },
+        {
+          icon: '📿',
+          title: 'Mantra Japa',
+          sanskrit: 'मंत्र जप – Sacred Repetition',
+          desc: 'The ancient technology of sound vibration for rewiring mental patterns and awakening purpose.',
+          duration: '10–20 min',
+          body: 'Mantra is the original algorithm — a specific sequence of sounds designed to produce transformation. Japa (repetition) deepens the groove of new neural pathways aligned with your highest potential.',
+          steps: [
+            "Choose a mantra aligned with your intention: 'Om Namah Shivaya' (transformation), 'So Hum' (I am That), or your Ishta Devata mantra.",
+            'Hold a mala (108 beads). Begin with the bead next to the Guru bead.',
+            'Silently or softly chant the mantra once per bead, moving bead by bead.',
+            'At the end of the mala, reverse direction (never cross the Guru bead).',
+            'Notice the shift in inner environment — the space behind thought.',
+          ],
+          tag: 'T – Transform Through Consistency (Digital Dharma Step 7)',
+        },
+        {
+          icon: '🌅',
+          title: 'Surya Namaskar',
+          sanskrit: 'सूर्य नमस्कार – Sun Salutation',
+          desc: 'A moving meditation of 12 postures offering gratitude to the source of all energy.',
+          duration: '10–15 min',
+          body: 'Each of the 12 postures of Surya Namaskar corresponds to a solar energy channel in the body. This practice is a complete system — breath, movement, mantra and gratitude woven into one fluid act.',
+          steps: [
+            'Begin standing in Tadasana (Mountain Pose). Hands in Anjali Mudra at heart.',
+            'On inhale, sweep arms up — Urdhva Hastasana.',
+            'Exhale, fold forward — Uttanasana. Step back into plank.',
+            'Lower into Chaturanga, then rise into Cobra on inhale.',
+            'Exhale into Downward Dog. Hold 3 breaths.',
+            'Step or jump forward. Rise up on inhale. Return to Anjali Mudra.',
+            'Repeat 6–12 rounds, syncing breath to movement throughout.',
+          ],
+          tag: 'A – Align Body, Mind & Purpose (Digital Dharma Step 4)',
+        },
+        {
+          icon: '📖',
+          title: 'Svadhyaya',
+          sanskrit: 'स्वाध्याय – Self-Study',
+          desc: "The niyama of sacred reading and inner inquiry — the Digital Warrior's daily wisdom upload.",
+          duration: '15–30 min',
+          body: "Svadhyaya (self-study) is one of Patanjali's five Niyamas. It encompasses both the study of sacred texts and the deep observation of one's own patterns, reactions and beliefs.",
+          steps: [
+            'Choose a sacred text: Bhagavad Gita, Yoga Sutras, Upanishads, or inspiring modern works.',
+            'Read slowly — 1–3 pages maximum. Quality over quantity.',
+            'After reading, close the book. Sit quietly and let one insight surface.',
+            'Write it in your journal as a single sentence or question.',
+            'Carry this insight as a lens through your day. Notice where it appears.',
+          ],
+          tag: 'L – Learn & Lead with Wisdom (Digital Dharma Step 6)',
+        },
+        {
+          icon: '🌳',
+          title: 'Walking in Silence',
+          sanskrit: 'मौन – Mouna Practice',
+          desc: 'Conscious walking combined with Mouna (sacred silence) — presence as primary practice.',
+          duration: '15–20 min',
+          body: 'In an age of constant connectivity, the practice of Mouna (silence) is radical and deeply healing. Combined with slow, conscious walking in nature, it activates the parasympathetic nervous system and restores access to intuition.',
+          steps: [
+            "Set a clear intention: 'For the next 20 minutes, I am fully present.'",
+            'Leave phone behind or in airplane mode. Walk at 50% of your normal pace.',
+            'Feel each footstep — heel, arch, toe — with full attention.',
+            'Use senses sequentially: notice 5 things you see, 4 you hear, 3 you feel.',
+            "When thoughts arise about work or planning, label them 'thinking' and return to sensation.",
+            'Close by standing still for 1 minute, feeling gratitude for your body.',
+          ],
+          tag: 'H – Harmonize Inner & Outer Life (Digital Dharma Step 8)',
+        },
+        {
+          icon: '💫',
+          title: 'Yoga Nidra',
+          sanskrit: 'योग निद्रा – Conscious Sleep',
+          desc: 'The practice of effortless awareness in the hypnagogic state — deep rest with full consciousness.',
+          duration: '20–40 min',
+          body: 'Yoga Nidra allows the body to achieve the deepest levels of rest while the mind remains alert. 30 minutes of Yoga Nidra is said to equal 2–4 hours of sleep. For the Digital Warrior managing high cognitive load, this is the ultimate recovery tool.',
+          steps: [
+            'Lie in Shavasana (Corpse Pose). Cover yourself with a blanket. No movement once you begin.',
+            'Set a Sankalpa: a short positive statement spoken 3 times with feeling.',
+            "Follow a guided Yoga Nidra audio (or teacher's voice) through body scanning.",
+            'Maintain the witness state: observe sensations, imagery, and emotions without engagement.',
+            'At the close, slowly re-animate: fingers, toes, eyes. Sit up in your own time.',
+            'Carry the calm of Nidra into your next hour of work or creation.',
+          ],
+          tag: 'D – Depth Through Rest & Recovery',
+        },
+      ];
+
+      const dailyRituals = [
+        {
+          label: 'Gratitude upon waking',
+          meta: 'Before touching your phone, name 3 things you are grateful for',
+        },
+        {
+          label: 'Pranayama – 10 min',
+          meta: 'Nadi Shodhana or 4-7-8 breathing to center prana',
+        },
+        {
+          label: 'Surya Namaskar – 6 rounds',
+          meta: 'Moving prayer to start the body-mind engine',
+        },
+        {
+          label: 'Dhyana – 15 min',
+          meta: 'Silent witnessing before the world speaks to you',
+        },
+        {
+          label: 'Svadhyaya – 1 page',
+          meta: 'One insight from a sacred or purpose-aligned text',
+        },
+        {
+          label: 'Sankalpa (intention setting)',
+          meta: 'One clear intention for the day — written or spoken aloud',
+        },
+        {
+          label: 'Digital Dharma review',
+          meta: 'Review your single most important task aligned with your mission',
+        },
+      ];
+
+      const journalPrompts = [
+        "What dharmic quality — patience, courage, compassion, discernment — am I being invited to develop through today's challenges?",
+        "Where am I performing my digital work as 'Nishkama Karma' — without attachment to outcome — and where am I not?",
+        'What would it mean to approach my work as a form of service today? Who would be the recipient of this service?',
+        'What patterns of thought or behaviour are ready to be released in this cycle? What wants to emerge in their place?',
+        'As a soul born under Shravan Nakshatra, I am gifted with the power to listen. What is Life trying to communicate to me right now?',
+        'What is the gap between who I am today and who I am becoming? What one action could close that gap by 1%?',
+        'Where have I been operating from fear rather than dharma this week? What does dharma want instead?',
+        "Describe your ideal 'Digital Warrior' day — the perfect integration of technology, creativity, and spiritual alignment.",
+      ];
+
+      let promptIndex = 0;
+
+      // INIT CARDS
+      function initCards() {
+        const grid = document.getElementById('cards-grid');
+        practices.forEach((p, i) => {
+          const card = document.createElement('div');
+          card.className = 'practice-card';
+          card.style.animationDelay = i * 0.07 + 's';
+          card.innerHTML = `
+      <div class="card-icon">${p.icon}</div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-desc">${p.desc}</div>
+      <div class="card-duration">⏱ ${p.duration}</div>
+    `;
+          card.onclick = () => openModal(i);
+          grid.appendChild(card);
+        });
+      }
+
+      // MODAL
+      function openModal(i) {
+        const p = practices[i];
+        document.getElementById('m-icon').textContent = p.icon;
+        document.getElementById('m-title').textContent = p.title;
+        document.getElementById('m-sanskrit').textContent = p.sanskrit;
+        document.getElementById('m-body').textContent = p.body;
+        document.getElementById('m-tag').textContent = p.tag;
+
+        const stepsDiv = document.getElementById('m-steps');
+        stepsDiv.innerHTML = p.steps
+          .map(
+            (s, idx) => `
+    <div class="step">
+      <div class="step-num">${idx + 1}</div>
+      <div class="step-text">${s}</div>
+    </div>
+  `,
+          )
+          .join('');
+
+        document.getElementById('modal-overlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(e) {
+        if (e.target === document.getElementById('modal-overlay'))
+          closeModalBtn();
+      }
+      function closeModalBtn() {
+        document.getElementById('modal-overlay').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      // TABS
+      function showTab(id, btn) {
+        document
+          .querySelectorAll('.section')
+          .forEach((s) => s.classList.remove('active'));
+        document
+          .querySelectorAll('.tab-btn')
+          .forEach((b) => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+      }
+
+      // BREATHWORK
+      let breathState = {
+        running: false,
+        phase: 0,
+        count: 0,
+        interval: null,
+        cycles: 0,
+      };
+      let breathPattern = {
+        inhale: 4,
+        hold1: 0,
+        exhale: 4,
+        hold2: 0,
+        name: 'Box Breath',
+      };
+
+      function setBreath(i, h1, e, h2, name) {
+        resetBreath();
+        breathPattern = { inhale: i, hold1: h1, exhale: e, hold2: h2, name };
+        document.getElementById('cycleInfo').textContent =
+          name + ' — ' + [i, h1, e, h2].filter(Boolean).join(' : ');
+      }
+
+      function toggleBreath() {
+        if (breathState.running) {
+          clearInterval(breathState.interval);
+          breathState.running = false;
+          document.getElementById('breathToggle').textContent = 'Resume';
+          document.getElementById('breathGlow').style.animationPlayState =
+            'paused';
+        } else {
+          breathState.running = true;
+          document.getElementById('breathToggle').textContent = 'Pause';
+          document.getElementById('breathGlow').style.animationPlayState =
+            'running';
+          runBreathCycle();
+        }
+      }
+
+      function resetBreath() {
+        clearInterval(breathState.interval);
+        breathState = {
+          running: false,
+          phase: 0,
+          count: 0,
+          interval: null,
+          cycles: 0,
+        };
+        document.getElementById('breathPhase').textContent = 'Ready';
+        document.getElementById('breathCount').textContent = '—';
+        document.getElementById('breathToggle').textContent = 'Begin';
+        document.getElementById('breathCircle').style.background =
+          'conic-gradient(var(--saffron) 0deg, transparent 0deg)';
+      }
+
+      function runBreathCycle() {
+        const bp = breathPattern;
+        const phases = [];
+        if (bp.inhale) phases.push({ name: 'Inhale', dur: bp.inhale });
+        if (bp.hold1) phases.push({ name: 'Hold', dur: bp.hold1 });
+        if (bp.exhale) phases.push({ name: 'Exhale', dur: bp.exhale });
+        if (bp.hold2) phases.push({ name: 'Hold', dur: bp.hold2 });
+
+        let phaseIdx = 0,
+          secLeft = phases[0].dur;
+        document.getElementById('breathPhase').textContent = phases[0].name;
+        document.getElementById('breathCount').textContent = secLeft;
+        updateBreathCircle(phases[0].name, secLeft, phases[0].dur);
+
+        breathState.interval = setInterval(() => {
+          secLeft--;
+          if (secLeft <= 0) {
+            phaseIdx = (phaseIdx + 1) % phases.length;
+            if (phaseIdx === 0) breathState.cycles++;
+            secLeft = phases[phaseIdx].dur;
+            document.getElementById('cycleInfo').textContent =
+              bp.name + ' — Cycle ' + (breathState.cycles + 1);
+          }
+          document.getElementById('breathPhase').textContent =
+            phases[phaseIdx].name;
+          document.getElementById('breathCount').textContent = secLeft;
+          updateBreathCircle(
+            phases[phaseIdx].name,
+            secLeft,
+            phases[phaseIdx].dur,
+          );
+        }, 1000);
+      }
+
+      function updateBreathCircle(phase, sec, total) {
+        const progress = 1 - sec / total;
+        const deg = Math.round(progress * 360);
+        const colorMap = {
+          Inhale: 'var(--saffron)',
+          Hold: 'var(--gold)',
+          Exhale: 'var(--teal)',
+        };
+        const c = colorMap[phase] || 'var(--saffron)';
+        document.getElementById('breathCircle').style.background =
+          `conic-gradient(${c} ${deg}deg, transparent ${deg}deg)`;
+      }
+
+      // CHECKLIST
+      function initChecklist() {
+        const cont = document.getElementById('checklist-container');
+        dailyRituals.forEach((r, i) => {
+          const row = document.createElement('div');
+          row.className = 'checklist-row';
+          row.id = 'check-' + i;
+          row.innerHTML = `
+      <div class="check-box" id="box-${i}">✓</div>
+      <div>
+        <div class="check-label">${r.label}</div>
+        <div class="check-meta">${r.meta}</div>
+      </div>
+    `;
+          row.onclick = () => toggleCheck(i);
+          cont.appendChild(row);
+        });
+      }
+
+      function toggleCheck(i) {
+        const row = document.getElementById('check-' + i);
+        row.classList.toggle('checked');
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const total = dailyRituals.length;
+        const done = document.querySelectorAll('.checklist-row.checked').length;
+        const pct = Math.round((done / total) * 100);
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-pct').textContent = pct + '%';
+      }
+
+      // JOURNAL
+      function initJournal() {
+        document.getElementById('journal-prompt-text').textContent =
+          journalPrompts[0];
+        document.getElementById('journal-textarea').value = '';
+      }
+
+      function nextPrompt() {
+        promptIndex = (promptIndex + 1) % journalPrompts.length;
+        document.getElementById('journal-prompt-text').textContent =
+          journalPrompts[promptIndex];
+      }
+
+      function clearJournal() {
+        document.getElementById('journal-textarea').value = '';
+      }
+
+      // INIT
+      initCards();
+      initChecklist();
+      initJournal();
+      setBreath(4, 0, 4, 0, 'Box Breath');
+    </script>
+  </body>
+</html>
